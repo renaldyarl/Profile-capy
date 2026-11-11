@@ -8,7 +8,7 @@ const MAX_ITEMS = 3;
 
 /**
  * Up to three signature items for "Coba ini dulu" on Beranda. On an error, or
- * without any Andalan item, the list is left out.
+ * without any Top Picks item, the list is left out.
  */
 export function MenuTeaser({ className }: { className?: string }) {
   const menu = useMenu();

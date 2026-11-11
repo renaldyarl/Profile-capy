@@ -11,8 +11,8 @@ import { useMenu } from "@/lib/use-menu";
 // The POS app has no add-ons yet, so this board stays static.
 const addOnsBoard: MenuCategory = { id: "tambahan", name: "Tambahan", items: addOns };
 
-/** Andalan plus the four categories, so the page barely jumps when the menu arrives. */
-const PLACEHOLDER_BOARDS = 5;
+/** The six categories, so the page barely jumps when the menu arrives. */
+const PLACEHOLDER_BOARDS = 6;
 
 const boardHeading =
   "border-b-2 border-ink pb-3 font-display text-[clamp(32px,3.6vw,44px)] leading-none font-semibold text-ink";
@@ -72,25 +72,20 @@ function MenuNotice({ alert, children }: { alert?: boolean; children: ReactNode 
 }
 
 /**
- * The sticky tabs and the menu boards: Andalan, the POS app's categories, then
- * the static add-ons. The menu is fetched in the browser on every visit.
+ * The sticky tabs and the menu boards: the POS app's categories, then the
+ * static add-ons. Top Picks items have no board of their own; they carry the
+ * "top picks" stamp inside their category. The menu is fetched in the browser
+ * on every visit.
  */
 export function MenuBoards() {
   const menu = useMenu();
   const containerRef = useRef<HTMLDivElement>(null);
   const categories = menu.status === "ready" ? menu.categories : null;
 
-  const boards = useMemo(() => {
-    if (!categories) return [addOnsBoard];
-    const featured = categories.flatMap((category) =>
-      category.items.filter((item) => item.featured),
-    );
-    return [
-      ...(featured.length > 0 ? [{ id: "andalan", name: "Andalan", items: featured }] : []),
-      ...categories,
-      addOnsBoard,
-    ];
-  }, [categories]);
+  const boards = useMemo(
+    () => (categories ? [...categories, addOnsBoard] : [addOnsBoard]),
+    [categories],
+  );
 
   // CategoryTabs observes the sections again whenever this array changes identity.
   const tabs = useMemo(
@@ -101,7 +96,7 @@ export function MenuBoards() {
     [boards],
   );
 
-  // QR codes at the kiosk link to /menu#kopi and the like. The boards only
+  // QR codes at the kiosk link to /menu#milk-based-coffee and the like. The boards only
   // exist once the menu has loaded, so the browser can't jump there by itself.
   const jumpedRef = useRef(false);
   useEffect(() => {

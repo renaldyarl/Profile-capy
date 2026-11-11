@@ -12,7 +12,7 @@ export type MenuApiItem = {
   price: number;
   /** Not shown yet: the menu boards have no photos. */
   imageUrl: string | null;
-  /** Any of "Andalan", "Baru", "Musiman", "Tanpa kafein". */
+  /** Any of "Top Picks", "Baru", "Musiman", "Tanpa kafein". */
   labels: string[];
   /** [], ["Panas"], ["Dingin"] or ["Panas", "Dingin"]. */
   temperatures: string[];
@@ -34,10 +34,15 @@ export const MENU_API_URL =
 
 const TIMEOUT_MS = 8000;
 
-const FEATURED_LABEL = "Andalan";
+/**
+ * The POS app renamed "Andalan" to "Top Picks". Both are accepted so the site
+ * and the app can be deployed in either order; "Andalan" can go once the app
+ * is live.
+ */
+const FEATURED_LABELS = ["Top Picks", "Andalan"];
 
 /** Ids the Menu page already uses for its own sections. */
-const RESERVED_IDS = ["top", "andalan", "tambahan", "bingung-pilih"];
+const RESERVED_IDS = ["top", "tambahan", "bingung-pilih"];
 
 const rupiah = new Intl.NumberFormat("id-ID");
 
@@ -56,7 +61,7 @@ function strings(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((entry) => typeof entry === "string") : [];
 }
 
-/** "Manual brew" becomes "manual-brew", matching the board anchors. */
+/** "Manual Brew" becomes "manual-brew", matching the board anchors. */
 export function slugify(name: string) {
   return name
     .trim()
@@ -78,8 +83,8 @@ function toMenuItem(value: unknown): MenuItem | null {
     description: isNonEmptyString(item.description) ? item.description : undefined,
     price: `Rp${rupiah.format(item.price)}`,
     options: temperatures.length > 0 ? temperatures.join(" / ") : undefined,
-    featured: labels.includes(FEATURED_LABEL),
-    labels: labels.filter((label) => label !== FEATURED_LABEL),
+    featured: labels.some((label) => FEATURED_LABELS.includes(label)),
+    labels: labels.filter((label) => !FEATURED_LABELS.includes(label)),
   };
 }
 

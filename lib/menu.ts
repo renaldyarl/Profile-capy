@@ -7,7 +7,7 @@ export type MenuItem = {
   description?: string;
   price: string;
   options?: string;
-  /** Marks a signature item; it gets the "andalan" stamp on the Menu page. */
+  /** Marks a Top Picks item; it gets the "top picks" stamp on the Menu page. */
   featured?: boolean;
   /** Other labels from the POS app, e.g. "Baru" or "Tanpa kafein". */
   labels?: string[];

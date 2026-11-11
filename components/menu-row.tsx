@@ -1,11 +1,18 @@
 import { cn } from "@/lib/cn";
 import type { MenuItem } from "@/lib/menu";
 
-/** Small tilted round stamp that marks a signature item. */
+/**
+ * Small tilted round stamp that marks a Top Picks item. Two short lines, since
+ * "top picks" on one line is wider than the stamp.
+ */
 function FeaturedStamp() {
   return (
-    <span className="-my-3 inline-grid size-[52px] flex-none -rotate-12 place-items-center self-center rounded-full border-[1.5px] border-terracotta-deep text-[10px] font-extrabold text-terracotta-deep">
-      andalan
+    <span className="-my-3 inline-grid size-[52px] flex-none -rotate-12 place-items-center self-center rounded-full border-[1.5px] border-terracotta-deep text-center text-[10px] leading-[1.1] font-extrabold text-terracotta-deep">
+      <span>
+        top
+        <br />
+        picks
+      </span>
     </span>
   );
 }
