@@ -11,8 +11,8 @@ import { useMenu } from "@/lib/use-menu";
 // The POS app has no add-ons yet, so this board stays static.
 const addOnsBoard: MenuCategory = { id: "tambahan", name: "Tambahan", items: addOns };
 
-/** The six categories, so the page barely jumps when the menu arrives. */
-const PLACEHOLDER_BOARDS = 6;
+/** The seven categories, so the page barely jumps when the menu arrives. */
+const PLACEHOLDER_BOARDS = 7;
 
 const boardHeading =
   "border-b-2 border-ink pb-3 font-display text-[clamp(32px,3.6vw,44px)] leading-none font-semibold text-ink";
