@@ -34,6 +34,16 @@ Halaman Menu dan bagian "Coba ini dulu" di Beranda membaca menu dari endpoint pu
 
 - Menu muncul di web bila di aplikasi kasir dicentang "Tampil di website" dan statusnya aktif. Browser menyimpan respons selama 60 detik, jadi perubahan bisa butuh sekitar satu menit untuk terlihat.
 
+### Foto menu
+
+1. Taruh foto baru di `public/images/menu/`: persegi 800x800, format WebP.
+2. Deploy situs, supaya fotonya bisa dibuka di `https://pojokcapy.com/images/menu/<nama-berkas>.webp`.
+3. Isi URL lengkap itu di aplikasi kasir. URL yang tidak diawali `https://` diabaikan.
+
+Untuk mengganti foto, pakai nama berkas baru lalu perbarui URL-nya di aplikasi kasir. Browser menyimpan foto selama satu hari (`public/_headers`), jadi berkas baru dengan nama lama bisa terlambat terlihat.
+
+Papan menu yang belum punya foto sama sekali tampil sebagai baris teks. Di papan yang sebagian menunya berfoto, menu tanpa foto mendapat kotak kosong.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

@@ -10,7 +10,10 @@ export type MenuApiItem = {
   description: string | null;
   /** Whole rupiah, e.g. 22000. */
   price: number;
-  /** Not shown yet: the menu boards have no photos. */
+  /**
+   * Full address of the photo, e.g. https://pojokcapy.com/images/menu/mocapy.webp.
+   * Anything that doesn't start with "https://" is ignored.
+   */
   imageUrl: string | null;
   /** Any of "Top Picks", "Baru", "Musiman", "Tanpa kafein". */
   labels: string[];
@@ -83,6 +86,10 @@ function toMenuItem(value: unknown): MenuItem | null {
     description: isNonEmptyString(item.description) ? item.description : undefined,
     price: `Rp${rupiah.format(item.price)}`,
     options: temperatures.length > 0 ? temperatures.join(" / ") : undefined,
+    imageUrl:
+      typeof item.imageUrl === "string" && item.imageUrl.startsWith("https://")
+        ? item.imageUrl
+        : undefined,
     featured: labels.some((label) => FEATURED_LABELS.includes(label)),
     labels: labels.filter((label) => !FEATURED_LABELS.includes(label)),
   };

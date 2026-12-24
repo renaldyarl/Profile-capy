@@ -34,10 +34,13 @@ export function MenuTeaser({ className }: { className?: string }) {
       : [];
   if (featured.length === 0) return null;
 
+  // As on the Menu page: photos only when at least one of these items has one.
+  const showPhoto = featured.some((item) => item.imageUrl);
+
   return (
     <ul className={listClass}>
       {featured.map((item, i) => (
-        <MenuRow key={i} item={item} />
+        <MenuRow key={i} item={item} showPhoto={showPhoto} />
       ))}
     </ul>
   );

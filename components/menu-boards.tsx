@@ -21,6 +21,9 @@ const instagramLink =
   "font-bold text-terracotta-deep underline underline-offset-4 hover:text-terracotta-press";
 
 function Board({ board }: { board: MenuCategory }) {
+  // A board without a single photo stays plain text, with no empty blocks.
+  const showPhoto = board.items.some((item) => item.imageUrl);
+
   return (
     <section
       id={board.id}
@@ -32,7 +35,7 @@ function Board({ board }: { board: MenuCategory }) {
       </h2>
       <ul className="mt-2">
         {board.items.map((item, i) => (
-          <MenuRow key={i} item={item} showStamp />
+          <MenuRow key={i} item={item} showStamp showPhoto={showPhoto} />
         ))}
       </ul>
     </section>

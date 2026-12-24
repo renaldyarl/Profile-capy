@@ -7,6 +7,8 @@ export type MenuItem = {
   description?: string;
   price: string;
   options?: string;
+  /** Full https:// address of a square photo. */
+  imageUrl?: string;
   /** Marks a Top Picks item; it gets the "top picks" stamp on the Menu page. */
   featured?: boolean;
   /** Other labels from the POS app, e.g. "Baru" or "Tanpa kafein". */
