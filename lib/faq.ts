@@ -13,8 +13,7 @@ export const faqs = [
   },
   {
     question: "Boleh bawa laptop?",
-    answer:
-      "Tentu, Meja kami support laptopan kok!",
+    answer: "Boleh. Meja kami cukup buat laptopan.",
     published: true,
   },
   {

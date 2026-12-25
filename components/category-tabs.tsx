@@ -6,10 +6,12 @@ type Tab = { id: string; name: string };
 
 /**
  * Sticky, horizontally scrollable category links. The tab of the section
- * currently near the top of the viewport is marked with aria-current.
+ * currently near the top of the viewport is marked with aria-current. Without
+ * tabs (the menu is still loading) it holds the bar's height.
  */
 export function CategoryTabs({ tabs }: { tabs: Tab[] }) {
-  const [active, setActive] = useState(tabs[0]?.id);
+  const [selected, setSelected] = useState<string>();
+  const active = tabs.some((tab) => tab.id === selected) ? selected : tabs[0]?.id;
   const listRef = useRef<HTMLDivElement>(null);
   // After a click, ignore the observer until the scroll settles; sections that
   // sit side by side would otherwise steal the highlight.
@@ -26,13 +28,13 @@ export function CategoryTabs({ tabs }: { tabs: Tab[] }) {
         if (lockedRef.current) return;
         const first = tabs.find((tab) => visible.has(tab.id));
         if (first) {
-          setActive(first.id);
+          setSelected(first.id);
           return;
         }
         // Above every section (e.g. after jumping back to the top): highlight the first tab.
         const firstSection = document.getElementById(tabs[0]?.id ?? "");
         if (firstSection && firstSection.getBoundingClientRect().top > 96) {
-          setActive(tabs[0].id);
+          setSelected(tabs[0].id);
         }
       },
       { rootMargin: "-96px 0px -55% 0px" },
@@ -56,7 +58,7 @@ export function CategoryTabs({ tabs }: { tabs: Tab[] }) {
   }, [active]);
 
   function handleClick(id: string) {
-    setActive(id);
+    setSelected(id);
     lockedRef.current = true;
     const unlock = () => {
       lockedRef.current = false;
@@ -68,11 +70,11 @@ export function CategoryTabs({ tabs }: { tabs: Tab[] }) {
   return (
     <nav
       aria-label="Kategori menu"
-      className="sticky top-0 z-10 border-y border-line bg-surface"
+      className="sticky top-0 z-10 border-y border-line-strong bg-surface"
     >
       <div
         ref={listRef}
-        className="page-container relative flex gap-7 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="page-container relative flex min-h-[52px] gap-5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {tabs.map((tab) => (
           <a
@@ -81,7 +83,8 @@ export function CategoryTabs({ tabs }: { tabs: Tab[] }) {
             data-tab={tab.id}
             aria-current={tab.id === active ? "true" : undefined}
             onClick={() => handleClick(tab.id)}
-            className="link-underline inline-flex min-h-14 flex-none items-center text-base font-bold whitespace-nowrap text-ink-muted transition-colors hover:text-ink aria-[current]:text-ink after:bottom-0! after:bg-terracotta-deep!"
+            // The outline sits inside the tab: the scrolling row would clip the usual focus ring.
+            className="inline-flex min-h-[52px] flex-none items-center border-b-4 border-transparent text-[17px] leading-[1.2] whitespace-nowrap text-ink-soft hover:text-ink focus-visible:shadow-none focus-visible:-outline-offset-4 focus-visible:outline-ink aria-[current]:border-ink aria-[current]:font-extrabold aria-[current]:text-ink"
           >
             {tab.name}
           </a>

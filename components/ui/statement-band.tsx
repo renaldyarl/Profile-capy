@@ -16,7 +16,7 @@ export function StatementBand({ title, className }: StatementBandProps) {
   return (
     <section className={cn("relative overflow-hidden bg-terracotta", className)}>
       <div className="page-container relative z-1 pt-[clamp(72px,10vw,136px)] pb-[180px] sm:pb-[clamp(72px,10vw,136px)]">
-        <h2 className="reveal max-w-[15ch] font-display text-[clamp(40px,5.6vw,76px)] leading-[1.04] font-semibold text-on-terracotta sm:max-w-[13ch] lg:max-w-[17ch]">
+        <h2 className="reveal max-w-[18ch] font-display text-[clamp(40px,5.6vw,76px)] leading-[1.04] font-extrabold tracking-[-0.01em] text-on-terracotta">
           {title}
         </h2>
       </div>

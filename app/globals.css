@@ -16,6 +16,7 @@
   --color-line-strong: #d9bba3;
   --color-ink: #3a2419;
   --color-ink-muted: #6b4a38;
+  --color-ink-soft: #75655c;
   --color-on-terracotta: #fffbf5;
   --color-on-ink: #e8d9c6;
 
@@ -24,16 +25,19 @@
 
   --container-content: 1200px;
 
+  /* 861px: where Beranda and Menu switch from the phone to the laptop layout.
+     In rem, like the default breakpoints, so Tailwind sorts them together. */
+  --breakpoint-laptop: 53.8125rem;
+
   --animate-rise: reveal 0.6s ease-out both;
-  /* Hero only: its entrance, the floating logo mark and the keyword ticker under it. */
+  /* Hero only: its entrance and the keyword ticker under it. */
   --animate-hero-rise: hero-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  --animate-float: float 7s ease-in-out infinite;
   --animate-ticker: ticker 45s linear infinite;
 }
 
 @theme inline {
-  --font-sans: var(--font-nunito-sans), "Segoe UI", sans-serif;
-  --font-display: var(--font-fredoka), "Trebuchet MS", sans-serif;
+  --font-sans: var(--font-gabarito), "Segoe UI", sans-serif;
+  --font-display: var(--font-gabarito), "Trebuchet MS", sans-serif;
   /* Handwritten accent. Keep it to photo captions and the "Catatan kecil" note. */
   --font-hand: var(--font-kalam), "Comic Sans MS", cursive;
 }
@@ -57,17 +61,6 @@
   to {
     opacity: 1;
     translate: 0 0;
-  }
-}
-
-/* Uses `transform`, so it can sit inside an element animated with `hero-rise`. */
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-10px) rotate(-1.5deg);
   }
 }
 

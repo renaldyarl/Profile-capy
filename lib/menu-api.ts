@@ -84,7 +84,7 @@ function toMenuItem(value: unknown): MenuItem | null {
   return {
     name: item.name,
     description: isNonEmptyString(item.description) ? item.description : undefined,
-    price: `Rp${rupiah.format(item.price)}`,
+    price: rupiah.format(item.price),
     options: temperatures.length > 0 ? temperatures.join(" / ") : undefined,
     imageUrl:
       typeof item.imageUrl === "string" && item.imageUrl.startsWith("https://")

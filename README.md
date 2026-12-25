@@ -5,13 +5,7 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 First, run the development server:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
 pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
@@ -22,11 +16,11 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Menu dari aplikasi kasir
 
-Halaman Menu dan bagian "Coba ini dulu" di Beranda membaca menu dari endpoint publik aplikasi kasir (be-kopi), jadi menu cukup diubah sekali di aplikasi kasir. Menu diambil oleh browser pengunjung (`lib/menu-api.ts`), karena situs ini static export tanpa server. Hanya papan "Tambahan" dan bagian "Bingung pilih?" yang masih statis di `lib/menu.ts`.
+Halaman Menu dan bagian "Coba ini dulu" di Beranda membaca menu dari endpoint publik aplikasi kasir (be-kopi), jadi menu cukup diubah sekali di aplikasi kasir. Menu diambil oleh browser pengunjung (`lib/menu-api.ts`), karena situs ini static export tanpa server. Hanya papan "Tambahan" dan bagian "Bingung pilih?" yang masih statis di `lib/menu.ts`. Keduanya tidak tampil selama isinya masih dalam kurung siku.
 
 - Alamat endpoint diatur lewat `NEXT_PUBLIC_MENU_API_URL` (lihat `.env.example`). Tanpa variabel ini, situs memakai `https://app.pojokcapy.com/api/public/menu`.
-- Nilai `NEXT_PUBLIC_` dibekukan ke bundle JavaScript saat `npm run build`. Mengganti nilainya berarti build ulang. Di Cloudflare Workers Builds, isi variabel ini sebagai variabel build, bukan variabel runtime Worker.
-- Untuk dev lokal, buat `.env.local` berisi baris di bawah, jalankan be-kopi di environment Development (CORS terbuka di sana), lalu jalankan ulang `npm run dev`:
+- Nilai `NEXT_PUBLIC_` dibekukan ke bundle JavaScript saat `pnpm run build`. Mengganti nilainya berarti build ulang. Di Cloudflare Workers Builds, isi variabel ini sebagai variabel build, bukan variabel runtime Worker.
+- Untuk dev lokal, buat `.env.local` berisi baris di bawah, jalankan be-kopi di environment Development (CORS terbuka di sana), lalu jalankan ulang `pnpm run dev`:
 
   ```
   NEXT_PUBLIC_MENU_API_URL=http://localhost:5000/api/public/menu

@@ -7,8 +7,11 @@ type Photo = {
 };
 
 export const photos = {
-  kiosk: {
-    alt: "Kios Pojok Capy dilihat dari seberang jalan, sore hari",
+  // Stand-in until the kiosk photo described in `caption` exists. Change `src`
+  // and `alt` together.
+  hero: {
+    src: "/images/menu/butterscotch-capy.webp",
+    alt: "Butterscotch Capy di atas tatakan kayu",
     caption: "nanti: kios dari seberang jalan, sore hari",
   },
 } satisfies Record<string, Photo>;

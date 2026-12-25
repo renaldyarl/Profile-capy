@@ -3,9 +3,9 @@ export const site = {
   name: "Pojok Capy",
   street: "Jl. Bukit Jarian No. 30",
   address: "Jl. Bukit Jarian No. 30, belakang Unpar, Bandung",
-  hours: "10:00 - 22:00",
+  hours: "12.00 sampai 00.00",
   hoursPerDay: "12 Jam",
-  payment: "TUNAI & QRIS",
+  payment: "tunai atau QRIS",
 
   instagramHandle: "@pojok.capy",
   instagramUrl: "https://www.instagram.com/pojok.capy/",

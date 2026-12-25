@@ -4,18 +4,24 @@ import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import { CategoryTabs } from "@/components/category-tabs";
 import { MenuRow, MenuRowPlaceholder } from "@/components/menu-row";
 import { Button } from "@/components/ui/button";
-import { addOns, type MenuCategory } from "@/lib/menu";
+import { addOns, recommendations, type MenuCategory } from "@/lib/menu";
 import { site } from "@/lib/site";
 import { useMenu } from "@/lib/use-menu";
 
-// The POS app has no add-ons yet, so this board stays static.
-const addOnsBoard: MenuCategory = { id: "tambahan", name: "Tambahan", items: addOns };
+// The POS app has no add-ons yet, so this board stays static. It is left out
+// until lib/menu.ts has real add-ons.
+const staticBoards: MenuCategory[] =
+  addOns.length > 0 ? [{ id: "tambahan", name: "Tambahan", items: addOns }] : [];
+
+// The Menu page shows this section under the same condition.
+const recommendationTabs =
+  recommendations.length > 0 ? [{ id: "bingung-pilih", name: "Bingung pilih?" }] : [];
 
 /** The seven categories, so the page barely jumps when the menu arrives. */
 const PLACEHOLDER_BOARDS = 7;
 
 const boardHeading =
-  "border-b-2 border-ink pb-3 font-display text-[clamp(32px,3.6vw,44px)] leading-none font-semibold text-ink";
+  "border-b-2 border-ink pb-3 font-display text-[clamp(30px,3.4vw,40px)] leading-[1.05] font-extrabold tracking-[-0.01em] text-ink";
 
 const instagramLink =
   "font-bold text-terracotta-deep underline underline-offset-4 hover:text-terracotta-press";
@@ -28,14 +34,14 @@ function Board({ board }: { board: MenuCategory }) {
     <section
       id={board.id}
       aria-labelledby={`${board.id}-judul`}
-      className="reveal mb-16 scroll-mt-20 break-inside-avoid"
+      className="reveal mb-[60px] scroll-mt-20 break-inside-avoid"
     >
       <h2 id={`${board.id}-judul`} className={boardHeading}>
         {board.name}
       </h2>
       <ul className="mt-2">
         {board.items.map((item, i) => (
-          <MenuRow key={i} item={item} showStamp showPhoto={showPhoto} />
+          <MenuRow key={i} item={item} showPhoto={showPhoto} />
         ))}
       </ul>
     </section>
@@ -47,9 +53,9 @@ function BoardPlaceholders() {
     <>
       <p className="sr-only">Memuat menu…</p>
       {Array.from({ length: PLACEHOLDER_BOARDS }, (_, i) => (
-        <div key={i} aria-hidden="true" className="mb-16 break-inside-avoid">
+        <div key={i} aria-hidden="true" className="mb-[60px] break-inside-avoid">
           <div className="border-b-2 border-ink pb-3">
-            <div className="h-[clamp(32px,3.6vw,44px)] w-[min(60%,240px)] rounded-sm bg-surface-alt motion-safe:animate-pulse" />
+            <div className="h-[clamp(31.5px,3.57vw,42px)] w-[min(60%,240px)] rounded-sm bg-surface-alt motion-safe:animate-pulse" />
           </div>
           <ul className="mt-2">
             <MenuRowPlaceholder />
@@ -67,7 +73,7 @@ function MenuNotice({ alert, children }: { alert?: boolean; children: ReactNode 
   return (
     <div
       role={alert ? "alert" : undefined}
-      className="mb-16 break-inside-avoid border-t-2 border-ink pt-6"
+      className="mb-[60px] break-inside-avoid border-t-2 border-ink pt-6"
     >
       {children}
     </div>
@@ -77,7 +83,7 @@ function MenuNotice({ alert, children }: { alert?: boolean; children: ReactNode 
 /**
  * The sticky tabs and the menu boards: the POS app's categories, then the
  * static add-ons. Top Picks items have no board of their own; they carry the
- * "top picks" stamp inside their category. The menu is fetched in the browser
+ * "Top picks" note inside their category. The menu is fetched in the browser
  * on every visit.
  */
 export function MenuBoards() {
@@ -86,16 +92,13 @@ export function MenuBoards() {
   const categories = menu.status === "ready" ? menu.categories : null;
 
   const boards = useMemo(
-    () => (categories ? [...categories, addOnsBoard] : [addOnsBoard]),
+    () => (categories ? [...categories, ...staticBoards] : staticBoards),
     [categories],
   );
 
   // CategoryTabs observes the sections again whenever this array changes identity.
   const tabs = useMemo(
-    () => [
-      ...boards.map(({ id, name }) => ({ id, name })),
-      { id: "bingung-pilih", name: "Bingung pilih?" },
-    ],
+    () => [...boards.map(({ id, name }) => ({ id, name })), ...recommendationTabs],
     [boards],
   );
 
@@ -122,14 +125,14 @@ export function MenuBoards() {
 
   return (
     <>
-      <CategoryTabs tabs={tabs} />
+      {(menu.status === "loading" || tabs.length > 0) && <CategoryTabs tabs={tabs} />}
 
       {/* Columns, not a grid, so short boards don't leave gaps beside long ones. */}
       <div
         ref={containerRef}
         tabIndex={-1}
         aria-busy={menu.status === "loading"}
-        className="page-container gap-x-[clamp(48px,7vw,112px)] pt-[clamp(48px,7vw,88px)] pb-[clamp(0px,2vw,24px)] focus-visible:shadow-none lg:columns-2"
+        className="page-container gap-x-[clamp(48px,7vw,112px)] pt-[clamp(48px,7vw,80px)] pb-10 focus-visible:shadow-none laptop:columns-2"
       >
         {menu.status === "loading" && <BoardPlaceholders />}
 

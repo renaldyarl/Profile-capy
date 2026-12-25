@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import logoMark from "@/public/brand/logo-mark.png";
-import { Button } from "./ui/button";
 
 const navLinks = {
   home: [
@@ -21,27 +20,16 @@ export function SiteHeader({ page }: { page: "home" | "menu" }) {
   const isHome = page === "home";
 
   return (
-    // Phones: logo and button on the first row, links on the second.
-    // From md up: logo, links, button in one row.
-    <header className="page-container flex w-full flex-wrap items-center gap-x-6 gap-y-1 py-4 sm:py-5">
+    // Positioned, so it stays above the hero photo in Beranda's top right corner.
+    <header className="page-container relative z-1 flex flex-wrap items-center gap-x-7 gap-y-1 pt-[18px] pb-3.5">
       <Link
         href={isHome ? "#top" : "/"}
-        className="mr-auto flex min-h-11 items-center gap-3"
+        aria-label={`${site.name}, ${isHome ? "ke atas" : "ke Beranda"}`}
+        className="mr-2 rounded-full"
       >
-        <Image src={logoMark} alt="" className="size-10 object-contain" preload />
-        <span className="font-display text-[22px] font-semibold text-terracotta">
-          {site.name}
-        </span>
+        <Image src={logoMark} alt="" className="size-14 object-contain" preload />
       </Link>
-      {isHome && (
-        <Button size="sm" href="/menu" className="md:order-last">
-          Lihat menu
-        </Button>
-      )}
-      <nav
-        aria-label="Navigasi utama"
-        className="flex w-full flex-wrap items-center gap-x-6 md:w-auto"
-      >
+      <nav aria-label="Navigasi utama" className="flex gap-6">
         {navLinks[page].map((link) => (
           <Link
             key={link.label}

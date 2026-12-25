@@ -46,7 +46,7 @@ export function SectionHeader({
       )}
     >
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      <Heading className="font-display text-[clamp(34px,4.2vw,54px)] leading-[1.08] font-semibold text-ink">
+      <Heading className="font-display text-[clamp(34px,4.2vw,54px)] leading-[1.08] font-extrabold tracking-[-0.01em] text-balance text-ink">
         {title}
       </Heading>
       {lede && (
